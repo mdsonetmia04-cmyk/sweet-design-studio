@@ -252,7 +252,7 @@ export function TypographyStudio() {
               value={cfg.text}
               onChange={(e) => set({ text: e.target.value })}
               placeholder={"CHANGE THE WORLD\nBY THE SIMPLE\nTHINK"}
-              className="flex w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-base font-semibold ring-offset-background placeholder:text-zinc-400 placeholder:font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-platinum-600 focus-visible:ring-offset-2 dark:border-white/15 dark:bg-onyx-800 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-500 dark:focus-visible:ring-platinum-500"
+              className="flex w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-base font-semibold ring-offset-background placeholder:text-zinc-500 placeholder:font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-platinum-600 focus-visible:ring-offset-2 dark:border-white/15 dark:bg-onyx-800 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-500 dark:focus-visible:ring-platinum-500"
             />
             <div className="flex items-center justify-between">
               <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">{cfg.text.length} characters</span>

@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Oswald:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
 @import "tailwindcss";
 
+/* Class-based dark mode so the in-app Light/Dark switch actually controls it */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Playfair Display", ui-serif, Georgia, serif;
@@ -20,47 +23,63 @@
   --color-platinum-900: var(--acc-900);
   --color-platinum-950: var(--acc-950);
 
-  /* Deep black surfaces */
-  --color-onyx-950: #0a0a0c;
-  --color-onyx-900: #111114;
-  --color-onyx-800: #1a1a1f;
+  /* Warm natural neutrals — darker secondary text so every label stays
+   * clearly readable on cream (light) and deep forest-charcoal (dark). */
+  --color-zinc-50: #faf9f4;
+  --color-zinc-100: #f1efe6;
+  --color-zinc-200: #e0ddcd;
+  --color-zinc-300: #c6c3b2;
+  --color-zinc-400: #a8ad9c;
+  --color-zinc-500: #5f6657;
+  --color-zinc-600: #49503f;
+  --color-zinc-700: #39402f;
+  --color-zinc-800: #2a2f28;
+  --color-zinc-900: #1e221d;
+  --color-zinc-950: #131612;
+
+  /* Deep natural dark surfaces (forest-charcoal, never pure black) */
+  --color-onyx-950: #121a13;
+  --color-onyx-900: #1a241b;
+  --color-onyx-800: #243025;
 }
 
-/* ---- 5 selectable accent themes (no gold) ---- */
+/* ---- 5 natural accent themes ---- */
 :root,
-:root[data-accent="platinum"] {
-  --acc-50: #f7f7f8; --acc-100: #eeeef0; --acc-200: #dcdce0;
-  --acc-300: #c6c7cf; --acc-400: #a7a9b5; --acc-500: #8e90a0;
-  --acc-600: #71738a; --acc-700: #5b5d70; --acc-800: #4a4b5b;
-  --acc-900: #3f404d; --acc-950: #14151b;
+:root[data-accent="forest"] {
+  --acc-50: #f7f5ec; --acc-100: #eef0e0; --acc-200: #d9e2c4;
+  --acc-300: #aec48c; --acc-400: #84a35c; --acc-500: #5f8540;
+  --acc-600: #476830; --acc-700: #385427; --acc-800: #2c4220;
+  --acc-900: #22331a; --acc-950: #141f10;
 }
-:root[data-accent="emerald"] {
-  --acc-50: #ecfdf5; --acc-100: #d1fae5; --acc-200: #a7f3d0;
-  --acc-300: #6ee7b7; --acc-400: #34d399; --acc-500: #10b981;
-  --acc-600: #059669; --acc-700: #047857; --acc-800: #065f46;
-  --acc-900: #064e3b; --acc-950: #022c22;
+:root[data-accent="terracotta"] {
+  --acc-50: #fbf3ec; --acc-100: #f6e3d3; --acc-200: #ecc3a4;
+  --acc-300: #dd9a6f; --acc-400: #c96f3f; --acc-500: #b35527;
+  --acc-600: #94431f; --acc-700: #78361b; --acc-800: #5f2c17;
+  --acc-900: #4a2313; --acc-950: #2b140a;
 }
-:root[data-accent="sapphire"] {
-  --acc-50: #eff6ff; --acc-100: #dbeafe; --acc-200: #bfdbfe;
-  --acc-300: #93c5fd; --acc-400: #60a5fa; --acc-500: #3b82f6;
-  --acc-600: #2563eb; --acc-700: #1d4ed8; --acc-800: #1e40af;
-  --acc-900: #1e3a8a; --acc-950: #172554;
+:root[data-accent="ocean"] {
+  --acc-50: #eff6f4; --acc-100: #d9ebe6; --acc-200: #b3d6cd;
+  --acc-300: #7fb5a8; --acc-400: #4d9182; --acc-500: #2f7466;
+  --acc-600: #245d52; --acc-700: #1d4a42; --acc-800: #173b35;
+  --acc-900: #122e2a; --acc-950: #0a1d1a;
 }
-:root[data-accent="ruby"] {
-  --acc-50: #fff1f2; --acc-100: #ffe4e6; --acc-200: #fecdd3;
-  --acc-300: #fda4af; --acc-400: #fb7185; --acc-500: #f43f5e;
-  --acc-600: #e11d48; --acc-700: #be123c; --acc-800: #881337;
-  --acc-900: #4c0519; --acc-950: #2a0208;
+:root[data-accent="honey"] {
+  --acc-50: #fbf6e9; --acc-100: #f5ead0; --acc-200: #ecd9a8;
+  --acc-300: #dec078; --acc-400: #c9a24a; --acc-500: #a9822e;
+  --acc-600: #87681f; --acc-700: #6d541b; --acc-800: #554217;
+  --acc-900: #423312; --acc-950: #261d0a;
 }
-:root[data-accent="amethyst"] {
-  --acc-50: #f5f3ff; --acc-100: #ede9fe; --acc-200: #ddd6fe;
-  --acc-300: #c4b5fd; --acc-400: #a78bfa; --acc-500: #8b5cf6;
-  --acc-600: #7c3aed; --acc-700: #6d28d9; --acc-800: #5b21b6;
-  --acc-900: #4c1d95; --acc-950: #2e1065;
+:root[data-accent="berry"] {
+  --acc-50: #f8f1f4; --acc-100: #f0dde6; --acc-200: #e0bccd;
+  --acc-300: #c98fab; --acc-400: #ad6486; --acc-500: #8f4668;
+  --acc-600: #753653; --acc-700: #5e2c44; --acc-800: #4a2336;
+  --acc-900: #3a1c2b; --acc-950: #221019;
 }
 
 body {
   font-family: var(--font-sans);
+  background: #f7f5ec;
+  color: #1e221d;
 }
 
 .font-display {

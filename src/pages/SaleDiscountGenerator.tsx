@@ -367,7 +367,7 @@ export function SaleDiscountGenerator() {
           </div>
         )}
         {seed > 0 && prompts.length > 0 && (
-          <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-6 font-mono">batch seed: {seed}</p>
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-6 font-mono">batch seed: {seed}</p>
         )}
       </div>
     </div>

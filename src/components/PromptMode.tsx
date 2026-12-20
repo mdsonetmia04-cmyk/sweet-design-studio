@@ -3,6 +3,7 @@ import { Copy, Check, FileText, FileText as PromptIcon, Table } from "lucide-rea
 import { Button } from "@/src/components/ui/Button";
 import { downloadPromptsTxt, downloadPromptsCsv } from "@/src/lib/bulkExport";
 import { cn } from "@/src/lib/utils";
+import { useStore } from "@/src/store/useStore";
 
 export type GeneratorMode = "prompts" | "images";
 
@@ -15,21 +16,70 @@ export function ModeToggle({
   onChange: (mode: GeneratorMode) => void;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-zinc-100 dark:bg-onyx-800 border border-zinc-200 dark:border-white/10">
-      {(["prompts", "images"] as GeneratorMode[]).map((m) => (
-        <button
-          key={m}
-          onClick={() => onChange(m)}
-          className={cn(
-            "px-3 py-2 rounded-lg text-sm font-semibold transition-colors",
-            mode === m
-              ? "bg-platinum-200 text-zinc-950 shadow-sm"
-              : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
-          )}
-        >
-          {m === "prompts" ? "Generate Prompts" : "Generate Images"}
-        </button>
-      ))}
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-zinc-100 dark:bg-onyx-800 border border-zinc-200 dark:border-white/10">
+        {(["prompts", "images"] as GeneratorMode[]).map((m) => (
+          <button
+            key={m}
+            onClick={() => onChange(m)}
+            className={cn(
+              "px-3 py-2 rounded-lg text-sm font-semibold transition-colors",
+              mode === m
+                ? "bg-platinum-600 text-white shadow-sm"
+                : "text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+            )}
+          >
+            {m === "prompts" ? "Generate Prompts" : "Generate Images"}
+          </button>
+        ))}
+      </div>
+      {mode === "images" && <ImageProviderPicker />}
+      {mode === "prompts" && (
+        <p className="text-xs font-medium text-zinc-600 dark:text-zinc-300">
+          Prompts mode works fully without any API key.
+        </p>
+      )}
+    </div>
+  );
+}
+
+const PROVIDERS = [
+  { id: "auto", name: "Auto", hint: "Gemini if key saved, else Pollinations" },
+  { id: "pollinations", name: "Pollinations", hint: "Free — no API key needed" },
+  { id: "gemini", name: "Gemini", hint: "Uses your Gemini API key" },
+] as const;
+
+/** Image service picker shown in Images mode on every generator. */
+export function ImageProviderPicker() {
+  const { imageProvider, setImageProvider, geminiApiKey } = useStore();
+  return (
+    <div className="rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-onyx-800 p-3 space-y-2">
+      <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
+        Image service
+      </p>
+      <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Image service">
+        {PROVIDERS.map((p) => (
+          <button
+            key={p.id}
+            onClick={() => setImageProvider(p.id)}
+            aria-pressed={imageProvider === p.id}
+            className={cn(
+              "rounded-lg px-2 py-2 text-sm font-semibold transition-colors border",
+              imageProvider === p.id
+                ? "bg-platinum-600 text-white border-platinum-600"
+                : "bg-zinc-50 dark:bg-onyx-900 text-zinc-700 dark:text-zinc-200 border-zinc-200 dark:border-white/10 hover:border-platinum-500"
+            )}
+          >
+            {p.name}
+          </button>
+        ))}
+      </div>
+      <p className="text-xs font-medium text-zinc-600 dark:text-zinc-300">
+        {PROVIDERS.find((p) => p.id === imageProvider)?.hint}
+        {imageProvider === "gemini" && !geminiApiKey
+          ? " — no key saved yet, add one in Settings."
+          : ""}
+      </p>
     </div>
   );
 }
