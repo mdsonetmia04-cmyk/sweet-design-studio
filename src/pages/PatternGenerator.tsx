@@ -119,7 +119,7 @@ export function PatternGenerator() {
 
   return (
     <div className="max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-12 gap-8">
-      <div className="xl:col-span-4 space-y-6 bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm h-fit">
+      <div className="xl:col-span-4 space-y-6 bg-white/60 dark:bg-white/[0.04] p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 h-fit">
         <div>
           <h2 className="font-display text-2xl font-bold text-zinc-900 dark:text-platinum-100 mb-2">Seamless Pattern Generator</h2>
           <p className="text-zinc-500 dark:text-zinc-400">Tileable patterns for backgrounds, textiles & stock.</p>
@@ -224,7 +224,7 @@ export function PatternGenerator() {
           <>
 
         {isGenerating && progress.current < progress.total && (
-          <div className="w-full max-w-md mx-auto mb-8 bg-white dark:bg-zinc-900 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+          <div className="w-full max-w-md mx-auto mb-8 bg-white/60 dark:bg-white/[0.04] p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
             <div className="flex justify-between text-sm mb-2">
               <span className="font-medium text-zinc-700 dark:text-zinc-300">Processing Patterns</span>
               <span className="text-zinc-500">{Math.round((progress.current / progress.total) * 100)}%</span>
@@ -272,7 +272,7 @@ export function PatternGenerator() {
                   key={idx}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="aspect-square rounded-xl overflow-hidden bg-white shadow-sm border border-zinc-200 dark:border-zinc-800 relative group"
+                  className="aspect-square rounded-xl overflow-hidden bg-white border border-zinc-200 dark:border-zinc-800 relative group"
                 >
                   <img src={res} alt={`Pattern ${idx + 1}`} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">

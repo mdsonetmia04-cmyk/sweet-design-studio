@@ -40,7 +40,7 @@ export function History() {
       </div>
 
       {history.length === 0 ? (
-        <div className="flex flex-col items-center justify-center min-h-[400px] bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 border-dashed">
+        <div className="flex flex-col items-center justify-center min-h-[400px] bg-white/60 dark:bg-white/[0.04] rounded-2xl border border-zinc-200 dark:border-zinc-800 border-dashed">
           <ImageIcon className="w-16 h-16 text-zinc-300 dark:text-zinc-700 mb-4" />
           <p className="text-lg font-medium text-zinc-900 dark:text-zinc-50">No history yet</p>
           <p className="text-zinc-500 dark:text-zinc-400">Start generating designs to see them here.</p>
@@ -55,7 +55,7 @@ export function History() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="group bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm hover:shadow-md transition-all"
+                className="group bg-white/60 dark:bg-white/[0.04] rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden transition-all"
               >
                 <div className="aspect-square relative bg-zinc-100 dark:bg-zinc-950">
                   <img

@@ -35,7 +35,7 @@ export function Settings() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-onyx-900 p-6 rounded-2xl border border-zinc-200 dark:border-white/10 shadow-sm space-y-6"
+        className="bg-white/60 dark:bg-white/[0.04] p-6 rounded-2xl border border-zinc-200 dark:border-white/10 space-y-6"
       >
         <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-white/10 pb-4">
           <div className="p-2 bg-platinum-500/15 text-platinum-700 dark:text-platinum-300 rounded-lg">
@@ -84,7 +84,7 @@ export function Settings() {
                   className={cn(
                     "p-3 rounded-2xl border-2 text-left transition-all",
                     active
-                      ? "border-platinum-600 shadow-md scale-[1.02]"
+                      ? "border-platinum-600 scale-[1.02]"
                       : "border-zinc-200 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/30"
                   )}
                   style={{ background: t.tint }}
@@ -141,7 +141,7 @@ export function Settings() {
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-onyx-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-6"
+        className="bg-white/60 dark:bg-white/[0.04] p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-6"
       >
         <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
           <div className="p-2 bg-platinum-500/15 text-platinum-700 dark:text-platinum-300 rounded-lg">
@@ -186,7 +186,7 @@ export function Settings() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="bg-white dark:bg-onyx-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-6"
+        className="bg-white/60 dark:bg-white/[0.04] p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-6"
       >
         <div className="flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
           <div className="p-2 bg-platinum-500/15 text-platinum-700 dark:text-platinum-300 rounded-lg">

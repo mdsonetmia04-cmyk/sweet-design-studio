@@ -60,38 +60,19 @@ const allItems = navGroups.flatMap((g) => g.items);
 
 function ThemeSwitch({ compact = false }: { compact?: boolean }) {
   const { theme, setTheme, accentTheme, setAccentTheme } = useStore();
+  const dark = theme === "dark";
   return (
-    <div className={cn("space-y-3", compact && "flex items-center gap-3 space-y-0")}>
-      {/* Light / Dark segmented switch */}
-      <div
-        className="flex rounded-full border border-zinc-300 dark:border-white/15 bg-zinc-100 dark:bg-onyx-800 p-1"
-        role="group"
-        aria-label="Light or dark theme"
+    <div className={cn("flex items-center gap-3", !compact && "flex-col items-start gap-3")}>
+      <button
+        onClick={() => setTheme(dark ? "light" : "dark")}
+        aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+        aria-pressed={dark}
+        className="flex items-center gap-2 text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white transition-colors"
       >
-        {(
-          [
-            { id: "light", label: "Light", icon: Sun },
-            { id: "dark", label: "Dark", icon: Moon },
-          ] as const
-        ).map((opt) => (
-          <button
-            key={opt.id}
-            onClick={() => setTheme(opt.id)}
-            aria-pressed={theme === opt.id}
-            className={cn(
-              "flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors",
-              theme === opt.id
-                ? "bg-platinum-600 text-white shadow-sm"
-                : "text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
-            )}
-          >
-            <opt.icon className="h-4 w-4" />
-            {opt.label}
-          </button>
-        ))}
-      </div>
-      {/* Natural colour dots — one tap recolors the whole site */}
-      <div className="flex items-center gap-2 px-1" role="group" aria-label="Natural colour theme">
+        {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        {dark ? "Light" : "Dark"}
+      </button>
+      <div className="flex items-center gap-1.5" role="group" aria-label="Natural colour theme">
         {NATURAL_THEMES.map((t) => (
           <button
             key={t.id}
@@ -100,17 +81,12 @@ function ThemeSwitch({ compact = false }: { compact?: boolean }) {
             aria-pressed={accentTheme === t.id}
             onClick={() => setAccentTheme(t.id)}
             className={cn(
-              "h-6 w-6 rounded-full border-2 transition-transform hover:scale-110",
-              accentTheme === t.id
-                ? "border-zinc-900 dark:border-white scale-110"
-                : "border-white dark:border-white/30 shadow-sm"
+              "h-4 w-4 rounded-full transition-transform hover:scale-125",
+              accentTheme === t.id && "ring-2 ring-offset-2 ring-zinc-700 dark:ring-white ring-offset-platinum-50 dark:ring-offset-onyx-950 scale-110"
             )}
             style={{ background: t.dot }}
           />
         ))}
-        <span className="ml-1 text-xs font-medium text-zinc-600 dark:text-zinc-300">
-          {NATURAL_THEMES.find((t) => t.id === accentTheme)?.name ?? "Forest"}
-        </span>
       </div>
     </div>
   );
@@ -133,25 +109,22 @@ export function Layout() {
       )}
     >
       {/* Sidebar (desktop) */}
-      <aside className="hidden md:flex w-64 shrink-0 border-r border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-onyx-900 flex-col">
-        <div className="flex items-center gap-3 px-5 py-5 border-b border-zinc-200 dark:border-white/10">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-platinum-600 text-white shadow-sm">
+      <aside className="hidden md:flex w-56 shrink-0 bg-transparent flex-col">
+        <div className="flex items-center gap-2.5 px-6 pt-7 pb-2">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-platinum-600 text-white">
             <Leaf className="h-5 w-5" />
           </span>
-          <span className="leading-tight">
-            <span className="block font-display text-lg font-bold text-zinc-950 dark:text-zinc-50">
-              Sweet Design Studio
-            </span>
-            <span className="block text-xs font-medium text-zinc-600 dark:text-zinc-300">
-              Adobe-ready design tools
-            </span>
+          <span className="font-display text-lg font-semibold leading-tight text-zinc-950 dark:text-zinc-50">
+            Sweet Design
+            <br />
+            Studio
           </span>
         </div>
 
-        <nav className="flex-1 overflow-y-auto p-4 space-y-5">
+        <nav className="flex-1 overflow-y-auto px-4 py-4 space-y-6">
           {navGroups.map((group) => (
             <div key={group.label}>
-              <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                 {group.label}
               </p>
               <div className="space-y-1">
@@ -163,13 +136,13 @@ export function Layout() {
                       to={item.href}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors",
+                        "flex items-center gap-3 px-3 py-1.5 rounded-lg text-sm transition-colors",
                         isActive
-                          ? "bg-platinum-100 text-platinum-800 dark:bg-platinum-500/25 dark:text-platinum-100 font-semibold"
-                          : "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/5 dark:hover:text-white"
+                          ? "text-platinum-800 dark:text-platinum-100 font-semibold"
+                          : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
                       )}
                     >
-                      <item.icon className="w-5 h-5 shrink-0" />
+                      <item.icon className="w-4 h-4 shrink-0" />
                       {item.name}
                     </Link>
                   );
@@ -179,10 +152,7 @@ export function Layout() {
           ))}
         </nav>
 
-        <div className="p-4 border-t border-zinc-200 dark:border-white/10">
-          <p className="px-1 pb-2 text-[11px] font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-            Theme
-          </p>
+        <div className="px-6 pb-6">
           <ThemeSwitch />
         </div>
       </aside>
@@ -190,7 +160,7 @@ export function Layout() {
       {/* Main column */}
       <div className="flex-1 flex flex-col min-h-screen min-w-0">
         {/* Mobile top bar */}
-        <header className="md:hidden border-b border-zinc-200 dark:border-white/10 bg-white/90 dark:bg-onyx-900 px-4 py-3 space-y-3">
+        <header className="md:hidden px-4 py-3 space-y-3">
           <div className="flex items-center justify-between gap-3">
             <span className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-platinum-600 text-white">
@@ -212,8 +182,8 @@ export function Layout() {
                   className={cn(
                     "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium",
                     isActive
-                      ? "bg-platinum-600 text-white"
-                      : "bg-zinc-100 text-zinc-700 dark:bg-onyx-800 dark:text-zinc-200"
+                      ? "bg-platinum-100 text-platinum-800 dark:bg-platinum-500/25 dark:text-platinum-100 font-semibold"
+                      : "text-zinc-600 dark:text-zinc-300"
                   )}
                 >
                   <item.icon className="h-4 w-4" />
@@ -230,7 +200,7 @@ export function Layout() {
           </div>
         </main>
 
-        <footer className="py-6 text-center text-sm font-medium text-zinc-600 dark:text-zinc-300 border-t border-zinc-200 dark:border-white/10">
+        <footer className="py-5 text-center text-xs text-zinc-500 dark:text-zinc-400">
           <p>All Rights Reserved by Md Sonet Mia (01797953059)</p>
         </footer>
       </div>

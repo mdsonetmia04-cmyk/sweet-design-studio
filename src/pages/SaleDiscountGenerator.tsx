@@ -37,7 +37,7 @@ function Segmented<T extends string>({ options, value, onChange }: {
           className={cn(
             "px-2 py-2 rounded-lg text-xs font-semibold transition-colors",
             value === o.value
-              ? "bg-platinum-200 text-zinc-950 shadow-sm"
+              ? "bg-platinum-200 text-zinc-950"
               : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
           )}
         >
@@ -154,7 +154,7 @@ export function SaleDiscountGenerator() {
   return (
     <div className="max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-12 gap-8">
       {/* form */}
-      <div className="xl:col-span-4 space-y-6 bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm h-fit">
+      <div className="xl:col-span-4 space-y-6 bg-white/60 dark:bg-white/[0.04] p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 h-fit">
         <div>
           <h2 className="font-display text-2xl font-bold text-zinc-900 dark:text-platinum-100 mb-2 flex items-center gap-2">
             <BadgePercent className="w-6 h-6 text-platinum-400" />

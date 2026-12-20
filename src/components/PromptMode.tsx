@@ -25,7 +25,7 @@ export function ModeToggle({
             className={cn(
               "px-3 py-2 rounded-lg text-sm font-semibold transition-colors",
               mode === m
-                ? "bg-platinum-600 text-white shadow-sm"
+                ? "bg-platinum-600 text-white"
                 : "text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
             )}
           >
@@ -175,7 +175,7 @@ export function PromptResults({
         {prompts.map((prompt, i) => (
           <div
             key={i}
-            className="bg-white dark:bg-onyx-800 rounded-2xl border border-zinc-200 dark:border-white/10 p-5 shadow-sm"
+            className="bg-white dark:bg-onyx-800 rounded-2xl border border-zinc-200 dark:border-white/10 p-5"
           >
             <div className="flex items-center justify-between mb-3">
               <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-platinum-200 text-zinc-950 text-xs font-bold">

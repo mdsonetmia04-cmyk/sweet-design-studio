@@ -59,7 +59,7 @@ function Segmented<T extends string>({ options, value, onChange }: {
           className={cn(
             "px-2 py-2 rounded-lg text-xs font-semibold transition-colors",
             value === o.value
-              ? "bg-platinum-200 text-zinc-950 shadow-sm"
+              ? "bg-platinum-200 text-zinc-950"
               : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
           )}
         >
@@ -244,7 +244,7 @@ export function TypographyStudio() {
 
       <div className="grid grid-cols-1 xl:grid-cols-[340px_1fr] gap-8 items-start">
         {/* -------- controls -------- */}
-        <div className="space-y-6 bg-white dark:bg-onyx-900 p-6 rounded-2xl border border-zinc-200 dark:border-white/10 shadow-sm xl:sticky xl:top-6 max-h-none xl:max-h-[calc(100vh-3rem)] xl:overflow-y-auto">
+        <div className="space-y-6 bg-white/60 dark:bg-white/[0.04] p-6 rounded-2xl border border-zinc-200 dark:border-white/10 xl:sticky xl:top-6 max-h-none xl:max-h-[calc(100vh-3rem)] xl:overflow-y-auto">
           <Section title="Step 1 — Your Text">
             <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Enter Your T-Shirt Text</label>
             <textarea
@@ -474,7 +474,7 @@ export function TypographyStudio() {
           )}
 
           {/* validation + export */}
-          <div className="bg-white dark:bg-onyx-900 rounded-2xl border border-zinc-200 dark:border-white/10 p-6 space-y-5">
+          <div className="bg-white/60 dark:bg-white/[0.04] rounded-2xl border border-zinc-200 dark:border-white/10 p-6 space-y-5">
             <h3 className="font-display text-xl font-semibold text-zinc-900 dark:text-platinum-100 flex items-center gap-2">
               <FileDown className="w-5 h-5 text-platinum-400" /> Export
             </h3>

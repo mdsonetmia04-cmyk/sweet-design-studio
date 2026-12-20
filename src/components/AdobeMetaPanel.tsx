@@ -88,7 +88,7 @@ export function AdobeMetaPanel({
             {copied === "title" ? "Copied" : "Copy"}
           </Button>
         </div>
-        <p className="text-sm text-zinc-800 dark:text-zinc-200 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-3">
+        <p className="text-sm text-zinc-800 dark:text-zinc-200 bg-white/60 dark:bg-white/[0.04] rounded-xl border border-zinc-200 dark:border-zinc-800 p-3">
           {meta.title}
         </p>
         <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
